@@ -24,10 +24,12 @@ const signup = async (req, res) => {
     });
     res.status(201).json({
       success: true,
+      msg: "User Resigistered Successfully",
       receivedData: {
+        id: user._id,
         username,
         email,
-        password,
+        // password,
       },
     });
   } catch (err) {
@@ -37,14 +39,34 @@ const signup = async (req, res) => {
     });
   }
 };
-const signin = (req, res) => {
+const signin = async (req, res) => {
   const { email, password } = req.body;
+
+  const existingUser = await User.findOne({email});
+
+  if(!existingUser){
+    return res.status(404).json({
+      success : false,
+      msg: "Invalid email or password"
+    })
+  }
+
+  const isMatch = await  bcrypt.compare(password, existingUser.password)
+
+  if(!isMatch){
+    return res.status(401).json({
+      success : false,
+      msg: "Invalid email or password"
+    })
+  }
+  
 
   res.status(200).json({
     success: true,
+    msg: "Login Successful",
     receivedData: {
       email,
-      password,
+      // password,
     },
   });
 };
