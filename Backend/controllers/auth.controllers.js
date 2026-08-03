@@ -1,12 +1,26 @@
 const User = require("../models/User");
+const bcrypt = require('bcrypt');
 
 const signup = async (req, res) => {
   const { username, email, password } = req.body;
+  
+  const existingUser =  await User.findOne({email});
+
+  if(existingUser){
+    return res.status(409).json({
+      success : false,
+      msg : "Email already exists "
+    })
+  }
+
+  const hashedPassword = await bcrypt.hash(password, 10);
+
+
   try {
     const user = await User.create({
       username,
-          email,
-      password,
+      email,
+      password : hashedPassword,
     });
     res.status(201).json({
       success: true,
