@@ -14,7 +14,7 @@ function Login() {
     password: "",
   });
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
 
     const newErrors = {
@@ -42,10 +42,27 @@ function Login() {
       return;
     }
 
-    alert("Login Successful!");
+    try{
+      const response = await fetch("http://localhost:5000/api/auth/signin", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email,
+          password,
+        })
+      })
 
-    console.log("Email:", email);
-    console.log("Password:", password);
+      const data = await response.json();
+
+      if(!response.ok){
+        alert(data.msg);
+        return;
+      }
+
+      alert("Login Successfull")
+    
 
     setEmail("");
     setPassword("");
@@ -56,7 +73,11 @@ function Login() {
     });
 
     // Later we'll change this to navigate("/dashboard")
-    navigate("/");
+    // navigate("/");
+  }catch(err){
+    console.error(err);
+    alert("Something went wrong")
+  }
   };
 
   return (
