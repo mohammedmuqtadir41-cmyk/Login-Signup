@@ -1,27 +1,37 @@
+const User = require("../models/User");
 
-const signup = (req, res) => {
-    const {username, email, password} = req.body;
-
-  res.status(201).json({
-    success:true,
-    receivedData: {
+const signup = async (req, res) => {
+  const { username, email, password } = req.body;
+  try {
+    const user = await User.create({
       username,
-      email,
+          email,
       password,
-    },
-  });
+    });
+    res.status(201).json({
+      success: true,
+      receivedData: {
+        username,
+        email,
+        password,
+      },
+    });
+  } catch (err) {
+    res.status(500).json({
+      msg: err.message,
+      success: false,
+    });
+  }
 };
 const signin = (req, res) => {
-    const {email, password} = req.body;
-
-    
+  const { email, password } = req.body;
 
   res.status(200).json({
     success: true,
     receivedData: {
-        email,
-        password
-    }
+      email,
+      password,
+    },
   });
 };
 const reset = (req, res) => {
