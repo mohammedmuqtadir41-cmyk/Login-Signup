@@ -2,62 +2,94 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 function Signup() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
 
-const[name, setName] = useState("");
-const[email, setEmail] = useState("");
-const[password, setPassword] = useState("");
-const[confirmPassword, setConfirmPassword] = useState("");
+  const navigate = useNavigate();
 
-const navigate = useNavigate();
-
-const [errors, setErrors] = useState({
-  name: "",
-  email: "",
-  password: "",
-  confirmPassword: "",
-});
-
-const handleSignup = (e) => {
-  e.preventDefault();
-
-  const newErrors = {
+  const [errors, setErrors] = useState({
     name: "",
-  email: "",
-  password: "",
-  confirmPassword: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
+  });
+
+  const handleSignup = async (e) => {
+    e.preventDefault();
+
+    const newErrors = {
+      name: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
+    };
+
+    if (!name.trim()) {
+      newErrors.name = "Please enter your name";
+    }
+    if (!email) {
+      newErrors.email = "Please enter your email";
+    } else if (!email.includes("@")) {
+      newErrors.email = "Please enter a valid email";
+    }
+    if (!password) {
+      newErrors.password = "Please enter a password";
+    } else if (password.length < 8) {
+      newErrors.password = "Password must be atleast 8 characters";
+    }
+    if (!confirmPassword) {
+      newErrors.confirmPassword = "Please confirm your password";
+    } else if (password !== confirmPassword) {
+      newErrors.confirmPassword = "Passwords do not match";
+    }
+
+    setErrors(newErrors);
+
+    if (
+      newErrors.name ||
+      newErrors.email ||
+      newErrors.password ||
+      newErrors.confirmPassword
+    ) {
+      return;
+    }
+
+    // alert("Validation Passed!");
+    try {
+      const response = await fetch("http://localhost:5000/api/auth/signup", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          username: name,
+          email,
+          password,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        alert(data.message);
+        return;
+      }
+
+      alert("Signup Successfull");
+
+      setName("");
+      setEmail("");
+      setPassword("");
+      setConfirmPassword("");
+
+      navigate("/");
+    } catch (err) {
+      console.log(err);
+      alert("Something went wrong");
+    }
   };
-
-  if(!name.trim()){
-    newErrors.name = "Please enter your name";
-  }
-  if(!email){
-    newErrors.email = "Please enter your email";
-  }else if(!email.includes("@")){
-    newErrors.email = "Please enter a valid email";
-  }
-  if(!password){
-    newErrors.password = "Please enter a password";
-  }else if(password.length < 8){
-    newErrors.password = "Password must be atleast 8 characters";
-  }
-  if(!confirmPassword){
-    newErrors.confirmPassword = "Please confirm your password";
-  }else if(password !== confirmPassword){
-    newErrors.confirmPassword = "Passwords do not match";
-  };
-
-  setErrors(newErrors);
-
-  if(
-  newErrors.name ||
-  newErrors.email ||
-  newErrors.password ||
-  newErrors.confirmPassword 
-  ) { return; }
-
-  alert("Validation Passed!");
-};
-
 
   return (
     <div className="card">
@@ -99,18 +131,16 @@ const handleSignup = (e) => {
           value={confirmPassword}
           onChange={(e) => setConfirmPassword(e.target.value)}
         />
-        {errors.confirmPassword && <p className="error">{errors.confirmPassword}</p>}
+        {errors.confirmPassword && (
+          <p className="error">{errors.confirmPassword}</p>
+        )}
 
-        <button type="submit">
-          Create Account
-        </button>
+        <button type="submit">Create Account</button>
       </form>
 
       <p className="bottom-text">
         Already have an account?
-        <span onClick={() => navigate("/")}>
-          Login
-        </span>
+        <span onClick={() => navigate("/")}>Login</span>
       </p>
     </div>
   );
