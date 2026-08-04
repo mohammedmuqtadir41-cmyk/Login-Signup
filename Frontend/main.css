@@ -102,12 +102,12 @@ body {
   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
 }
 
-.forgot{
+.forgot {
   margin-top: 15px;
   text-align: center;
 }
 
-.forgot>span{
+.forgot > span {
   color: #4f46e5;
   cursor: pointer;
   font-weight: 600;
@@ -162,29 +162,4 @@ body {
 .invalid {
   color: #ef4444;
   font-weight: 500;
-}
-
-.password-box {
-  position: relative;
-  width: 100%;
-}
-
-.password-box input {
-  width: 100%;
-  padding-right: 45px;
-  box-sizing: border-box;
-}
-
-.eye {
-  position: absolute;
-  right: 15px;
-  top: 50%;
-  transform: translateY(-50%);
-  cursor: pointer;
-  color: #666;
-  font-size: 18px;
-}
-
-.eye:hover {
-  color: #6a11cb;
 }

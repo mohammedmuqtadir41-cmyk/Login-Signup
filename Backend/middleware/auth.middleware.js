@@ -4,7 +4,7 @@ const validateSignup = (req, res, next) => {
   if (!username || !email || !password) {
     return res.status(400).json({
       success: false,
-      msg: "All feilds are required",
+      msg: "All fields are required",
     });
   }
 
@@ -15,7 +15,7 @@ const validateSignin = (req, res, next) => {
   const { email, password } = req.body;
 
   if (!email || !password) {
-    return res.status(401).json({
+    return res.status(400).json({
       success: false,
       msg: "All fields are required",
     });

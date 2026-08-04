@@ -37,7 +37,7 @@ function Signup() {
     if (!password) {
       newErrors.password = "Please enter a password";
     } else if (password.length < 8) {
-      newErrors.password = "Password must be atleast 8 characters";
+      newErrors.password = "Password must be at least 8 characters";
     }
     if (!confirmPassword) {
       newErrors.confirmPassword = "Please confirm your password";
@@ -77,7 +77,7 @@ function Signup() {
         return;
       }
 
-      alert("Signup Successfull");
+      alert("Signup Successful");
 
       setName("");
       setEmail("");

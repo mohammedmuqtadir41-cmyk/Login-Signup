@@ -42,7 +42,7 @@ function Login() {
       return;
     }
 
-    try{
+    try {
       const response = await fetch("http://localhost:5000/api/auth/signin", {
         method: "POST",
         headers: {
@@ -51,33 +51,39 @@ function Login() {
         body: JSON.stringify({
           email,
           password,
-        })
-      })
+        }),
+      });
 
       const data = await response.json();
+      console.log("Response:", data);
+      console.log("Token:", data.token);
+      console.log("Response OK:", response.ok);
 
-      if(!response.ok){
+      if (!response.ok) {
         alert(data.msg);
         return;
+      } else {
+        localStorage.setItem("token", data.token);
+        // console.log("saving token....")
+        console.log("Stored Token:", localStorage.getItem("token"));
+        alert("Login Successful");
+        navigate("/home");
       }
 
-      alert("Login Successfull")
-    
+      setEmail("");
+      setPassword("");
 
-    setEmail("");
-    setPassword("");
+      setErrors({
+        email: "",
+        password: "",
+      });
 
-    setErrors({
-      email: "",
-      password: "",
-    });
-
-    // Later we'll change this to navigate("/dashboard")
-    // navigate("/");
-  }catch(err){
-    console.error(err);
-    alert("Something went wrong")
-  }
+      // Later we'll change this to navigate("/dashboard")
+      // navigate("/");
+    } catch (err) {
+      console.error(err);
+      alert("Something went wrong");
+    }
   };
 
   return (
