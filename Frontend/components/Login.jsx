@@ -55,9 +55,9 @@ function Login() {
       });
 
       const data = await response.json();
-      console.log("Response:", data);
-      console.log("Token:", data.token);
-      console.log("Response OK:", response.ok);
+      // console.log("Response:", data);
+      // console.log("Token:", data.token);
+      // console.log("Response OK:", response.ok);
 
       if (!response.ok) {
         alert(data.msg);
@@ -65,7 +65,7 @@ function Login() {
       } else {
         localStorage.setItem("token", data.token);
         // console.log("saving token....")
-        console.log("Stored Token:", localStorage.getItem("token"));
+        // console.log("Stored Token:", localStorage.getItem("token"));
         alert("Login Successful");
         navigate("/home");
       }

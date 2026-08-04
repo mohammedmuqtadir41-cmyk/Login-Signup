@@ -3,7 +3,8 @@ import Signup from "./components/Signup";
 import Login from "./components/Login";
 import Forgot from "./components/Forgot";
 import Reset from "./components/Reset";
-import Home from "./components/Home"
+import Home from "./components/Home";
+import ProtectedRoutes from "./components/ProtectedRoutes";
 
 function App() {
   return (
@@ -14,8 +15,14 @@ function App() {
         <Route path="/signup" element={<Signup />} />
         <Route path="/forgot" element={<Forgot />} />
         <Route path="/reset" element={<Reset />} />
-        <Route path="/home" element={<Home />} />
-        
+        <Route
+          path="/home"
+          element={
+            <ProtectedRoutes>
+              <Home />
+            </ProtectedRoutes>
+          }
+        />
       </Routes>
     </div>
   );
