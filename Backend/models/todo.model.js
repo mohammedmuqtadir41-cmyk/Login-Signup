@@ -21,7 +21,7 @@ const todoSchema = new mongoose.Schema(
     },
     priority: {
       type: String,
-      emum: ["low", "medium", "high"],
+      enum: ["low", "medium", "high"],
       default: "medium",
     },
     User: {
