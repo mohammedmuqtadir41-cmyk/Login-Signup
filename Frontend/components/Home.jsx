@@ -27,6 +27,12 @@ const Home = () => {
     }
   }
 
+  function handleLogout() {
+    console.log("log out called")
+    localStorage.removeItem("token");
+    navigate('/login')
+  }
+
   useEffect(() => {
     console.log("use effect running")
     fetchProfile();
@@ -48,9 +54,7 @@ const Home = () => {
       )}
 
       <button
-        onClick={() => {
-          localStorage.removeItem("token");
-        }}
+        onClick={handleLogout}
       >
         {" "}
         Log Out
