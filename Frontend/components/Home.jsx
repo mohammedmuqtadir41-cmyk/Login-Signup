@@ -1,14 +1,13 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const Home = () => {
+  const navigate = useNavigate();
   const [profile, setProfile] = useState(null);
 
-  useEffect(() => {
-        console.log(profile)
-      }, [profile]);
-
   async function fetchProfile() {
+    console.log("fetch called")
     try {
       const token = localStorage.getItem("token");
 
@@ -21,12 +20,17 @@ const Home = () => {
       console.log(response.data);
 
       setProfile(response.data.data);
-      
-
     } catch (err) {
       console.log(err);
+      localStorage.removeItem("token");
+      navigate("/login");
     }
   }
+
+  useEffect(() => {
+    console.log("use effect running")
+    fetchProfile();
+  }, []);
 
   return (
     <div>
@@ -34,12 +38,23 @@ const Home = () => {
 
       {/* <button onClick={fetchProfile}>Fetch Profile</button> */}
 
-      {profile && (
+      {profile ? (
         <div>
           <h2>{profile.username}</h2>
           <p>{profile.email}</p>
         </div>
+      ) : (
+        <p>Loading......</p>
       )}
+
+      <button
+        onClick={() => {
+          localStorage.removeItem("token");
+        }}
+      >
+        {" "}
+        Log Out
+      </button>
     </div>
   );
 };
