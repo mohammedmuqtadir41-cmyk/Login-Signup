@@ -163,3 +163,60 @@ body {
   color: #ef4444;
   font-weight: 500;
 }
+
+/* Todo list styles */
+.todo-list {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 100%;
+}
+
+.todo-item {
+  background: #ffffff;
+  padding: 14px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.todo-content h4 {
+  margin-bottom: 6px;
+}
+
+.todo-content p {
+  margin-bottom: 6px;
+  color: #666;
+}
+
+.todo-actions button {
+  margin-left: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.todo-actions .delete {
+  background: #ef4444;
+  color: #fff;
+}
+
+.todo-actions .complete {
+  background: #10b981;
+  color: #fff;
+}
+
+.home-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.card.wide {
+  width: 700px;
+}
