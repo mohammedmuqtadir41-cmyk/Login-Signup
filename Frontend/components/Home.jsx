@@ -36,17 +36,21 @@ const Home = () => {
     navigate("/login");
   }
 
-  // async function fetchTodos() {
-  //   try {
-  //     const response = await axios.get(
-  //       "http://localhost:1234/api/todo",
-  //       authHeader,
-  //     );
-  //     setTodos([response.data.data, ...Todos]);
-  //   } catch (err) {
-  //     console.log(err);
-  //   }
-  // }
+ const fetchTodos = async() => {
+  console.log("fetch btn clicked")
+  try{
+     const authHeaders = {
+        headers: {
+          token: localStorage.getItem("token"),
+        },
+      };
+    const response = await axios.get("http://localhost:5000/api/todos", authHeaders);
+    setTodos(response.data.data);
+    console.log(todos)
+  } catch(err) {
+    console.log(err)
+  }
+ }
 
   const handleTodo = async (e) => {
     e.preventDefault();
@@ -72,7 +76,7 @@ const Home = () => {
   useEffect(() => {
     // console.log("use effect running");
     fetchProfile();
-    // fetchTodos();
+    fetchTodos();
   }, []);
 
   return (
@@ -113,7 +117,16 @@ const Home = () => {
         </select>
         <br /> <br />
         <button>Add Todo</button>
+
       </form>
+      {/* <button onClick={fetchTodos}>Fetch todo</button> */}
+      {todos.map((todo) => (
+        <div>
+          <h3>"*"{todo.title}</h3>
+          <p>{todo.description}</p>
+          <p>{todo.priority}</p>
+        </div>
+      ))}
     </div>
   );
 };
