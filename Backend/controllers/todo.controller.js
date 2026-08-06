@@ -29,4 +29,52 @@ const addTodo = async (req, res) => {
   }
 };
 
-module.exports = { getTodos, addTodo };
+const deleteTodo = async (req, res) => {
+  try {
+    const deletedTodo = await Todo.findByIdAndDelete(req.params.id);
+
+    if (!deletedTodo) {
+      return res.status(404).json({
+        success: false,
+        msg: "Todo Cannot found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      msg: "Todo deleted Successfully",
+    });
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ success: false, msg: err.message });
+  }
+};
+
+const updateTodo = async (req, res) => {
+  try {
+    const updatedTodo = await Todo.findOneAndUpdate(
+      { _id: req.params.id, User: req.user.id },
+      req.body,
+      {
+        new: true,
+      },
+    );
+    if (!updatedTodo) {
+      return res.status(404).json({
+        success: false,
+        msg: "Todo Cannot found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      msg: "Todo Updated Successfully",
+      data: updatedTodo,
+    });
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ success: false, msg: err.message });
+  }
+};
+
+module.exports = { getTodos, addTodo, deleteTodo, updateTodo };
