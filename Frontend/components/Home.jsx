@@ -1,6 +1,9 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { FiLogOut } from "react-icons/fi";
+import { FaTrash, FaEdit, FaCheck } from "react-icons/fa";
+import { IoClose } from "react-icons/io5";
 
 const Home = () => {
   const navigate = useNavigate();
@@ -9,6 +12,9 @@ const Home = () => {
   const [description, setDescription] = useState("");
   const [priority, setPriority] = useState("medium");
   const [todos, setTodos] = useState([]);
+  const [editingId, setEditingId] = useState("");
+  const [editText, setEditText] = useState("");
+
   const authHeaders = {
     headers: {
       token: localStorage.getItem("token"),
@@ -64,7 +70,10 @@ const Home = () => {
         authHeaders,
       );
       setTodos((prevTodos) => [response.data.data, ...prevTodos]);
-      console.log(response.data);
+      setTitle("");
+      setDescription("");
+      setPriority("medium");
+      // console.log(response.data);
     } catch (err) {
       console.error(err);
     }
@@ -83,18 +92,26 @@ const Home = () => {
     }
   };
 
-  const updateTodo = async (id, newTodo) => {
+  const handleEdit = (todo) => {
+    setEditingId(todo._id);
+    setEditText(todo.title);
+  };
+
+  const saveTodo = async (id) => {
     try {
+      const updatedTodo = {
+        title: editText,
+      };
       const response = await axios.put(
         `http://localhost:5000/api/todos/${id}`,
-        newTodo,
+        updatedTodo,
         authHeaders,
       );
-      setTodos((prevTodos) =>
-        prevTodos.map((todo) =>
-          todo._id !== id ? todo : response.data.data,
-        ),
+      setTodos(
+        todos.map((todo) => (todo._id === id ? response.data.data : todo)),
       );
+      setEditingId(null);
+      setEditText("");
     } catch (err) {
       console.log(err);
     }
@@ -123,7 +140,11 @@ const Home = () => {
           </div>
 
           <div>
-            <button onClick={handleLogout}>Log Out</button>
+            <button className="logout-btn" onClick={handleLogout}>
+              {" "}
+              <FiLogOut />
+              <span>Logout</span>
+            </button>
           </div>
         </div>
 
@@ -146,12 +167,13 @@ const Home = () => {
 
           <label>Priority</label>
           <select
+            className="priority-select"
             value={priority}
             onChange={(e) => setPriority(e.target.value)}
           >
-            <option value="low">low</option>
-            <option value="medium">medium</option>
-            <option value="high">high</option>
+            <option value="low">🟢 Low</option>
+            <option value="medium">🟡 Medium</option>
+            <option value="high">🔴 High</option>
           </select>
 
           <button type="submit">Add Todo</button>
@@ -162,22 +184,51 @@ const Home = () => {
           {todos.map((todo) => (
             <div className="todo-item" key={todo._id}>
               <div className="todo-content">
-                <h4>{todo.title}</h4>
+                {editingId === todo._id ? (
+                  <input
+                    className="edit-input"
+                    type="text"
+                    value={editText}
+                    onChange={(e) => setEditText(e.target.value)}
+                  />
+                ) : (
+                  <h4>{todo.title}</h4>
+                )}
                 <p className="subtitle">{todo.description}</p>
-                <small>Priority: {todo.priority}</small>
+                <span className={`priority ${todo.priority}`}>
+                  {todo.priority}
+                </span>
               </div>
 
               <div className="todo-actions">
-                <button className="delete" onClick={() => deleteTodo(todo._id)}>
+                <button
+                  className="delete"
+                  disabled={editingId === todo._id}
+                  onClick={() => deleteTodo(todo._id)}
+                >
+                  <FaTrash />
                   Delete
                 </button>
+                {editingId === todo._id ? (
+                  <button className="save" onClick={() => saveTodo(todo._id)}>
+                    <FaCheck />
+                    Save
+                  </button>
+                ) : (
+                  <button className="complete" onClick={() => handleEdit(todo)}>
+                    <FaEdit />
+                    Update
+                  </button>
+                )}
                 <button
-                  className="complete"
-                  onClick={() =>
-                    updateTodo(todo._id, { isCompleted: !todo.isCompleted })
-                  }
+                  className="cancel"
+                  onClick={() => {
+                    setEditingId(null);
+                    setEditText("");
+                  }}
                 >
-                  {todo.isCompleted ? "Undo" : "Complete"}
+                  <IoClose />
+                  Cancel
                 </button>
               </div>
             </div>
