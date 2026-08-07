@@ -1,116 +1,219 @@
-# 🔐 React Login & Signup UI
+# 📝 MERN Todo App with JWT Authentication
 
-A modern and responsive **Login & Signup** application built using **React**. This project is part of my React learning journey and is being developed step by step, with new features added as I learn more React concepts.
+A modern and responsive **Full Stack Todo Application** built using the **MERN Stack**. This project was developed as part of my full-stack learning journey, focusing on building secure authentication, REST APIs, and a clean user interface.
+
+---
 
 ## 🚀 Features
 
-* 🔑 Login Page
-* 📝 Signup Page
-* 🎨 Modern and Responsive UI
-* ✅ Form Validation
-* 📧 Email Validation
-* 🔒 Password Validation
-* 👁️ Show/Hide Password
-* ⚛️ Built with React Functional Components
-* 🎯 Controlled Components using `useState`
+### 🔐 Authentication
+- ✅ User Signup
+- ✅ User Login
+- ✅ JWT Authentication
+- ✅ Protected Routes
+- ✅ Secure Password Storage
+- ✅ Logout Functionality
 
-## 🛠️ Technologies Used
+### 📝 Todo Management
+- ✅ Create Todo
+- ✅ Update Todo
+- ✅ Delete Todo
+- ✅ Mark Todo as Complete/Pending
+- ✅ Priority Levels (Low, Medium, High)
 
-* React
-* JavaScript (ES6+)
-* JSX
-* CSS3
-* HTML5
+### 🎨 User Interface
+- ✅ Responsive Design
+- ✅ Modern UI
+- ✅ Form Validation
+- ✅ Email Validation
+- ✅ Password Validation
+- ✅ Show/Hide Password
+- ✅ Edit & Cancel Actions
+- ✅ Icons for Better User Experience
+- ✅ Automatic Form Reset After Submission
+
+---
+
+## 🛠️ Tech Stack
+
+### Frontend
+- React
+- JavaScript (ES6+)
+- JSX
+- CSS3
+- HTML5
+- Axios
+
+### Backend
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JWT (JSON Web Tokens)
+- bcrypt.js
+- dotenv
+- CORS
+
+---
 
 ## 📂 Project Structure
 
 ```text
-src/
+Todo-App/
 │
-├── components/
-│   ├── Login.jsx
-│   ├── Signup.jsx
-│   └── ForgotPassword.jsx
+├── Frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   └── package.json
 │
-├── App.jsx
-├── main.jsx
-└── index.css
+├── Backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── server.js
+│   └── package.json
+│
+└── README.md
 ```
 
-## 📸 Current Progress
+---
 
-* ✅ Login UI
-* ✅ Signup UI
-* ✅ Form Validation
-* ✅ Error Messages
-* ✅ Show/Hide Password
+## 📸 Features Preview
 
-## 🚧 Upcoming Features
+- 🔑 Secure Login
+- 📝 User Registration
+- 📋 Todo Dashboard
+- ➕ Add Todo
+- ✏️ Edit Todo
+- ❌ Delete Todo
+- ✔️ Complete / Pending Status
+- 🚩 Priority Management
+- 🚪 Logout
 
-* React Router
-* Dashboard
-* Navbar
-* Sidebar
-* Local Storage
-* Protected Routes
-* Fake Authentication (React)
-* Node.js Backend
-* Express.js
-* MongoDB
-* JWT Authentication
+---
 
 ## 💻 Installation
 
-Clone the repository:
+### Clone the repository
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/yourusername/todo-app.git
 ```
 
-Navigate to the project folder:
+### Navigate into the project
 
 ```bash
-cd <project-folder>
+cd todo-app
 ```
 
-Install dependencies:
+### Install Frontend Dependencies
 
 ```bash
+cd Frontend
 npm install
 ```
 
-Start the development server:
+### Install Backend Dependencies
 
 ```bash
+cd ../Backend
+npm install
+```
+
+---
+
+## ⚙️ Environment Variables
+
+Create a `.env` file inside the **Backend** folder.
+
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+```
+
+---
+
+## ▶️ Running the Project
+
+### Start Backend
+
+```bash
+cd Backend
+npm run dev
+```
+
+### Start Frontend
+
+```bash
+cd Frontend
 npm run dev
 ```
 
 Open your browser and visit:
 
-```text
+```
 http://localhost:5173
 ```
 
-## 🎯 Learning Goals
+---
 
-This project is being built to strengthen my understanding of:
+## 🎯 What I Learned
 
-* React Components
-* JSX
-* React Hooks (`useState`)
-* Event Handling
-* Form Validation
-* Conditional Rendering
-* State Management
-* React Router
-* Full Stack Development (Upcoming)
+Through this project, I gained hands-on experience with:
 
-## 📌 Author
-
-**Mohammed Muqthadir Ahmed**
-
-Engineering Student | React Developer (Learning) 🚀
+- React Components
+- React Hooks (`useState`, `useEffect`)
+- Form Validation
+- Conditional Rendering
+- CRUD Operations
+- REST APIs
+- Axios
+- JWT Authentication
+- Password Hashing (bcrypt)
+- MongoDB & Mongoose
+- Express.js
+- Protected Routes
+- Full Stack Application Development
+- Git & GitHub Workflow
 
 ---
 
-⭐ If you like this project, consider giving it a star on GitHub!
+## 🚀 Future Improvements
+
+- 🔍 Search Todos
+- 🏷️ Filter by Priority
+- 📅 Due Dates
+- 🌙 Dark Mode
+- 📊 Dashboard Statistics
+- 📱 Fully Responsive Mobile Design
+- ⭐ Pin Important Todos
+- 🔔 Reminder Notifications
+- 🗂️ Categories & Tags
+
+---
+
+## 🤝 Contributing
+
+Contributions, suggestions, and improvements are always welcome.
+
+Feel free to fork the repository and submit a pull request.
+
+---
+
+## 👨‍💻 Author
+
+**Mohammed Muqthadir Ahmed**
+
+Engineering Student • Full Stack Developer (Learning MERN)
+
+---
+
+## ⭐ Support
+
+If you found this project helpful, please consider giving it a ⭐ on GitHub.
