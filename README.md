@@ -158,7 +158,7 @@ npm run dev
 Open your browser and visit:
 
 ```
-http://localhost:5173
+http://localhost:1234
 ```
 
 ---
